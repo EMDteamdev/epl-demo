@@ -14,6 +14,10 @@
   /* Entête : opaque après le haut, se cache en descendant */
   const ent = document.querySelector('.entete');
   const barre = document.querySelector('.barre');
+  const flot = document.querySelector('.flottant');
+  let soumVisible = false;
+  const soumSec = document.getElementById('soumission');
+  if (soumSec && flot) new IntersectionObserver(([e]) => { soumVisible = e.isIntersecting; flot.classList.toggle('on', !soumVisible && scrollY > innerHeight * 0.6); }, { rootMargin: '0px 0px -30% 0px' }).observe(soumSec);
   let dernier = 0;
   const surDefil = () => {
     const y = scrollY;
@@ -21,6 +25,7 @@
     if (ent && !doc.classList.contains('menu-ouvert')) ent.classList.toggle('cache', y > 500 && y > dernier + 4);
     if (ent && y < dernier - 4) ent.classList.remove('cache');
     barre && barre.classList.toggle('on', y > innerHeight * 0.6);
+    if (flot) flot.classList.toggle('on', y > innerHeight * 0.6 && !soumVisible);
     dernier = y;
   };
   addEventListener('scroll', surDefil, { passive: true }); surDefil();
