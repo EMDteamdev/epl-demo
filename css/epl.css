@@ -613,3 +613,20 @@ form.f{position:relative;background:linear-gradient(180deg,rgba(26,29,33,.94),rg
 .gros-tel:active,.gros-tel:focus-visible{color:var(--rouge-vif)}
 .gros-tel:focus{outline:none}
 .gros-tel:focus-visible{outline:2px solid var(--neige);outline-offset:8px;border-radius:8px}
+/* Manifeste : fond vidéo pour ne pas faire vide (retour de Gab, 8 déc.) */
+.manifeste{position:relative;overflow:hidden;isolation:isolate;padding:130px 0 100px}
+.manif-v{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;opacity:.5;filter:saturate(.6) contrast(1.1)}
+.manifeste::before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(ellipse 70% 60% at 50% 42%,rgba(11,12,14,.55),rgba(11,12,14,.9) 75%),linear-gradient(180deg,var(--nuit) 0%,transparent 16%,transparent 78%,var(--nuit) 100%)}
+.manif-sur{text-align:center;font:600 13px/1 var(--corps);letter-spacing:.22em;text-transform:uppercase;color:var(--rouge-vif);display:flex;align-items:center;justify-content:center;gap:14px;margin-bottom:28px}
+.manif-sur::before,.manif-sur::after{content:"";width:34px;height:2px;background:var(--rouge-vif)}
+.manifeste p.gros .m{color:rgba(243,241,236,.3)}
+.manifeste-bas{border-top-color:rgba(243,241,236,.18)}
+@media (max-width:720px){.manifeste{padding:90px 0 70px}}
+.manif-v{opacity:.78;filter:saturate(.75) contrast(1.08)}
+.manifeste::before{background:radial-gradient(ellipse 60% 55% at 50% 40%,rgba(11,12,14,.62),rgba(11,12,14,.35) 70%),linear-gradient(180deg,var(--nuit) 0%,rgba(11,12,14,.2) 14%,rgba(11,12,14,.35) 60%,rgba(11,12,14,.95) 88%,var(--nuit) 100%)}
+.manifeste p.gros{text-shadow:0 2px 24px rgba(0,0,0,.6)}
+.manifeste-bas{counter-reset:eng;border-top:0;gap:18px}
+.manifeste-bas>div{position:relative;padding:28px 26px 30px;border-radius:18px;background:rgba(11,12,14,.72);box-shadow:inset 0 0 0 1px rgba(243,241,236,.1)}
+.manifeste-bas>div::before{counter-increment:eng;content:"0" counter(eng);display:block;font:800 italic 15px/1 var(--titre);color:var(--rouge-vif);margin-bottom:14px}
+.manifeste-bas>div::after{content:"";position:absolute;left:26px;top:0;width:40px;height:3px;background:var(--rouge-vif)}
+.manifeste-bas p{color:#c9c6bf}
